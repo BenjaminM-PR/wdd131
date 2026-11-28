@@ -26,14 +26,24 @@ const products = [
     }
 ];
 
-for item in products {
-    innerHTML.querySelector("#products")
+function createOption(productList){
+    const listProduct = document.querySelector("#products");
+    let elements = "";
+    for (let item of productList) {
+        elements += `<option value="${item.id}">${item.name}</option>`;
+    }
+    listProduct.innerHTML = elements;
 }
-
-localStorage.
-
+createOption(products)
 
 
+value = localStorage.getItem("reviewsGiven")
+
+value = Number(value)
+
+value += 1
+
+localStorage.setItem("reviewsGiven", value)
 
 
 
