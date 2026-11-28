@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>product review</title>
+    <title>Product Review</title>
     <link rel="stylesheet" href="styles/form.css">
     <script src="scripts/form.js" defer></script>
 
+    <meta name="description" content="Website to review a purchased product, stylized and with a counter for how many reviews have been given">
+    <meta name="author" content="Benjamin Paiva">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
@@ -39,12 +41,13 @@
                 </div>
                 <label>Date Of Instalation <input type="date" id="completedate" name="completedate" required></label>
 
-                <div>Which features did you find useful in the product? (check all that apply)</div>
+                <div class="checkbox">Which features did you find useful in the product? (check all that apply)
+
                 <label><input type="checkbox" id="durability" name="durability" value="yes">Durability</label>
                 <label><input type="checkbox" id="easyofuse" name="easyofuse" value="yes">Easy of Use</label>
                 <label><input type="checkbox" id="performance" name="performance" value="yes">Performance</label>
                 <label><input type="checkbox" id="design" name="design" value="yes">Design</label>
-
+                </div>
                 <label>Written Review <span class="optional">(Optional)</span><textarea id="username" name="username"></textarea></label>
 
                 <label>Your Name <span class="optional">(Optional)</span><input type="text" id="fname" name="fname"></label>

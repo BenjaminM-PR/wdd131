@@ -45,11 +45,6 @@ if (reviewForm) {
     });
 }
 
-localStorage.setItem("reviewsGiven", value)
-
-
-
-
 
 
 
