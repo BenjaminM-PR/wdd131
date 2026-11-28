@@ -107,18 +107,9 @@ main {
 
 }
 
-.mainform select:hover,
-.container label:hover,
-.mainform input[type="date"]:hover,
-.checkbox label:hover,
-.mainform textarea:hover,
-.mainform input[type="text"]:hover,
-.mainform input[type="submit"]:hover
- {
-    border: 1px solid rgb(211, 59, 59);
-}
 
 .mainform input[type="submit"]:hover {
+    border: 1px solid #d4d5d6;
     background-color:#616161;
     color: var(--clear);
 }
