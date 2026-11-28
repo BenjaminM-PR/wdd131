@@ -4,6 +4,10 @@
     --main-color: rgb(68, 20, 20);
 }
 
+h3 {
+    text-align: center;
+    padding-top: 20px;
+}
 body {
     font-family: "Oswald", sans-serif;
     font-optical-sizing: auto;
@@ -20,7 +24,12 @@ header, footer {
 
 }
 
-body h1 {
+.mandatory {
+    color: red;
+    font-size: 1.3rem;
+}
+
+.afterReview {
     text-align: center;
 }
 

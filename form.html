@@ -23,15 +23,16 @@
 
     <main>
         <form method="get" action="review.html"  class="mainform">
+            <h3>an asterisk symbol " <span class="mandatory">*</span> " means mandatory</h3>
             <fieldset>
-                <label>Product Name
+                <label>Product Name <span class="mandatory">*</span>
                     <select id="product" name="product" required>
                         <option value="" disabled selected>Select a Product... &#9662;</option>
                         
                     </select>
                 </label>
 
-                <div>Overall Rating</div>
+                <div>Overall Rating <span class="mandatory">*</span></div>
                 <div class="container">
                     <label><input type="radio" id="rating1" name="rating" value="one-star" required>&star;</label>
                     <label><input type="radio" id="rating2" name="rating" value="two-star" required>&star;&star;</label>
@@ -39,9 +40,9 @@
                     <label><input type="radio" id="rating4" name="rating" value="four-star" required>&star;&star;&star;&star;</label>
                     <label><input type="radio" id="rating5" name="rating" value="five-star" required>&star;&star;&star;&star;&star;</label>
                 </div>
-                <label>Date Of Instalation <input type="date" id="completedate" name="completedate" required></label>
+                <label>Date Of Instalation <span class="mandatory">*</span><input type="date" id="completedate" name="completedate" required></label>
 
-                <div class="checkbox">Which features did you find useful in the product? (check all that apply)
+                <div class="checkbox">Which features did you find useful in the product? (check all that apply) <span class="optional">(Optional)</span>
 
                 <label><input type="checkbox" id="durability" name="durability" value="yes">Durability</label>
                 <label><input type="checkbox" id="easyofuse" name="easyofuse" value="yes">Easy of Use</label>

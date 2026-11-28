@@ -17,15 +17,24 @@ function addCounter() {
     const currentCount = reviewCount();
     const updatedCount = currentCount + 1;
     localStorage.setItem(STORAGE_KEY, String(updatedCount));
-    return updatedCount
+    return updatedCount;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    const currentReview = document.querySelector("#currentReview");
+    let count = reviewCount();
+
     if (sessionStorage.getItem(PENDING_KEY) === "true") {
         addCounter();
         sessionStorage.removeItem(PENDING_KEY);
-        }
-})
+    }
+
+    if (currentReview) {
+        currentReview.textContent = String(count);
+    }
+});
+
+
 
 
 
