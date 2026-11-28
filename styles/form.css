@@ -20,6 +20,9 @@ header, footer {
 
 }
 
+body h1 {
+    text-align: center;
+}
 
 main {
     background-color: #d4d5d6;

@@ -20,4 +20,8 @@
     .checkbox label:hover {
         border: 1px solid rgb(100, 100, 100);
     }
+    
+    main {
+        font-weight: 600;
+    }
 }

@@ -27,12 +27,15 @@ const products = [
 ];
 
 function createOption(productList){
-    const listProduct = document.querySelector("#products");
-    let elements = "";
-    for (let item of productList) {
-        elements += `<option value="${item.id}">${item.name}</option>`;
-    }
-    listProduct.innerHTML = elements;
+    const listProduct = document.querySelector("#product");
+
+    productList.forEach(item => {
+        const listItem = document.createElement("option");
+        listItem.value = item.id;
+        listItem.text = item.name;
+        listProduct.appendChild(listItem);      
+    });
+
 }
 createOption(products)
 
