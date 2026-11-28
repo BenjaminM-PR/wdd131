@@ -37,18 +37,15 @@ function createOption(productList){
 createOption(products)
 
 
-value = localStorage.getItem("reviewsGiven")
+const reviewForm = document.querySelector(".mainform");
 
-value = Number(value)
-
-value += 1
+if (reviewForm) {
+    reviewForm.addEventListener("submit", () => {
+        sessionStorage.setItem("pendingReview", "true");
+    });
+}
 
 localStorage.setItem("reviewsGiven", value)
-
-
-
-
-
 
 
 
