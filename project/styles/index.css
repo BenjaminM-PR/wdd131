@@ -1,0 +1,167 @@
+:root {
+    --primary-color: #ffe922;
+    --contrast-color: #352e4d;
+    --background-color: #151515;
+    --text-color: #22D3EE;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    font-family: "Asap Sharp", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+header {
+    padding: 10px 30px;
+    background-color: var(--primary-color);
+    color: #151515;
+    display: grid;
+    grid-template-columns: 15% 35% 50%;
+    border: 10px solid var(--contrast-color);
+    border-radius: 5px;
+
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+header img {
+    width: 100%;
+    height: auto;
+    grid-row: 1/3;
+    padding: 0 50px 0 0;
+}
+
+header h3, header h1 {
+    padding: 0 50px;
+    margin: 0;
+}
+
+
+header h1 {
+    font-size: 35px;
+}
+
+.title {
+    grid-column: 2/3;
+    grid-row: 1/3;
+    align-self: center;
+}
+
+
+.navigation {
+    display: flex;
+    list-style: none;
+}
+
+.navigation a {
+    text-decoration: none;
+    padding: 20px 65px;
+    text-align: center;
+    color: var(--text-color);
+
+}
+
+.navigation a:hover {
+    color: var(--primary-color);
+
+}
+
+.navigation li {
+
+    border: 10px solid var(--contrast-color);
+    background-color: var(--background-color);
+    text-align: center;
+    padding: 20px 0;
+}
+
+.navigation li:hover{
+    border: 10px solid var(--text-color);
+}
+
+
+header nav ul {
+    position: absolute;
+    padding: 0;
+    right: 100px;
+    top: 50px;
+    grid-template-columns: 3/4;
+}
+
+
+main {
+    
+}
+
+div.explination {
+    border: 20px solid var(--contrast-color);
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    width: 75%;
+    margin: 1rem auto;
+}
+
+.explination p,
+.explination h2 {
+    color: var(--background-color);
+    padding: 0 25px;
+    
+}
+
+.form fieldset {
+    border: 20px solid var(--contrast-color);
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    width: 75%;
+    margin: 1rem auto;
+}
+
+.form label {
+    display: block;
+    text-align: center;
+    margin: 1rem auto;
+    font-size: 1.1rem;
+    color: var(--background-color);
+
+}
+
+.form input[type="submit"] {
+    padding: .8rem;
+    width: 96%;
+    margin: .5rem 2% .5rem 2%;
+}
+
+
+.collectionlist div {
+    border: 10px solid var(--contrast-color);
+    border-radius: 6px;
+    width: 87%;
+    margin: 1rem auto;
+    background-color: var(--primary-color);
+    color: var(--contrast-color);
+    justify-items: center;
+}
+
+.collectionlist h4, .collectionlist p {
+    width: fit-content;
+}
+.collectionlist img {
+    display: block;
+    margin: 0 auto;
+}
+
+
+footer {
+
+    background-color: var(--primary-color);
+    border: 10px solid var(--contrast-color);
+    border-radius: 6px;
+    color: var(--contrast-color);
+    text-align: center;
+}

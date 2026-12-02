@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recording Records Site Plan</title>
+    <meta name="description" content="planning site for the Recording Records Website and how it will be impolemented">
+    <meta name="author" content="Benjamin Paiva">
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="scripts/index.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <img src="images/logo.webp" alt="Recording Records logo">
+        <div class="title">
+            <h3>Home</h3>
+            <h1>Recording Records</h1>
+        </div>
+        <nav>
+            <ul class="navigation">
+                <li><a href="index.html">home</a></li>
+                <li><a href="wishlist.html">whishlist</a></li>
+                <li><a href="owner-collection.html">Owner's Collection</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="text">
+            <div class="explination">
+                <h2>Welcome!</h2>
+                <p>Welcome to the Recording Records Website, on this site you can record your collection with some details to make a list. Just check the form to see the data below!</p>
+                <p>*Remember, to add a picture, it need to be on an url, i reccomend you to upload your picture to <a href="https://imgur.com/upload">imgur</a> and then paste the link here</p>
+            </div>
+            <div class="form">
+                <form method="get" action="#">
+                    <fieldset>
+                        <label>Record Title: <input type="text" id="rtitle" name="rtitle"></label>
+                        <label>Picture URL: <input type="text" id="pictureurl" name="pictureurl"></label>
+                        <label>Release Year: <input type="text" id="year" name="year"></label>
+                        <label>Price: <input type="text" id="price" name="price"></label>
+                        <input type="submit" value="Record your Record!">
+                    </fieldset>
+                </form>
+            </div>
+
+            <div class="collectionlist">
+                <span id="collection"></span>
+                <div>
+                    <h4>ayola</h4>
+                    <img src="https://imgur.com/SNfLuuh" alt="track">
+                    <p>Release Year: <span>year</span></p>
+                    <p>Prive: <span>Label</span></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <p><span id="currentyear"></span> | Benjamin Paiva | Chile</p>
+        <p class="modification">Last Modification: <span id="LastModified"></span></p>
+    </footer>
+
+</body>
+
+</html>
