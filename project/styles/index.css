@@ -156,6 +156,15 @@ div.explination {
     margin: 0 auto;
 }
 
+.form input[type="submit"]{
+    border: 10px solid var(--contrast-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+.form input[type="submit"]:hover {
+    border: 10px solid var(--text-color);
+    color: var(--primary-color);
+}
 
 footer {
 
