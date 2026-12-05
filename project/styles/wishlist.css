@@ -209,6 +209,10 @@ footer {
     border-radius: 6px;
     color: var(--contrast-color);
     text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
 }
 
 @media only screen and (max-width: 650px) {
