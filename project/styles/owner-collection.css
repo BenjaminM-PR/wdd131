@@ -153,6 +153,8 @@ div.explination {
 .collectionlist img {
     display: block;
     margin: 0 auto;
+    border: 1px solid var(--contrast-color);
+    box-shadow: 0 0 6px;
 }
 
 .label {

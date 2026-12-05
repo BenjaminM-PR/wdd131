@@ -12,19 +12,19 @@ hambutton.addEventListener('click', () => {
     header.classList.toggle('nogrid')
 }) 
 
-
 const mainForm = document.querySelector(".mainform");
-const RECORDS_STORAGE_KEY = "recordsArray";
-const STORAGE_KEY = "userCounter";
 const counterNumber = document.querySelector("#trackammount")
 const wishnumber = document.querySelector("#wishammount")
+const valuenumber = document.querySelector("#collectionvalue")
 
-
+const RECORDS_STORAGE_KEY = "recordsArray";
+const STORAGE_KEY = "userCounter";
 const WISHLIST_STORAGE_KEY = "wishArraySistem";
-const WISHLIST_AMMOUNT_KEY = "wishCounterSistem"
+const WISHLIST_AMMOUNT_KEY = "wishCounterSistem";
 
 
 const PLACEHOLDDER_URL = "images/broken-record.jpg";
+
 function validateHttpURL(value) {
     const trimmed = (value || "").trim();
     if (!trimmed) return PLACEHOLDDER_URL;
@@ -40,41 +40,26 @@ function validateHttpURL(value) {
     }
 }
 
-
-
-
-
-function reviewCount() {
-    const rawValue = localStorage.getItem(STORAGE_KEY);
+function reviewCount(ammountkey) {
+    const rawValue = localStorage.getItem(ammountkey);
     const parsed = Number(rawValue);
 
     if (rawValue === null || Number.isNaN(parsed)) {
-        localStorage.setItem(STORAGE_KEY, "0");
+        localStorage.setItem(ammountkey, "0");
         return 0;
     }
-
     return parsed;
 }
 
-const initialCount = reviewCount();
-
-function addCounter() {
-    const currentCount = reviewCount();
+function addCounter(ammountkey) {
+    const currentCount = reviewCount(ammountkey);
     const updatedCount = currentCount +1; 
-    localStorage.setItem(STORAGE_KEY, String(updatedCount));
+    localStorage.setItem(ammountkey, String(updatedCount));
     return updatedCount
 }
 
 
-
 let recordsArray = loadRecords(RECORDS_STORAGE_KEY);
-syncCounter();
-if (counterNumber) {
-    counterNumber.textContent = String(initialCount)
-}
-displayList(recordsArray);
-
-
 
 if (mainForm) {
     mainForm.addEventListener("submit", (event) => {
@@ -87,17 +72,13 @@ if (mainForm) {
         recordsArray.push(newRecord);
         saveRecords(recordsArray, RECORDS_STORAGE_KEY)
         mainForm.reset();
-        addCounter();
+        addCounter(STORAGE_KEY);
         const actualnumber = localStorage.getItem(STORAGE_KEY);
-        counterNumber.innerHTML = `${actualnumber}`
+        counterNumber.innerHTML = actualnumber
         displayList(recordsArray);
-        
-
-
+        sumpricevalue(recordsArray, valuenumber);
     });
 }
-
-
 
 function loadRecords(key) {
     const rawRecords = localStorage.getItem(key);
@@ -111,12 +92,10 @@ function loadRecords(key) {
         return [];
     }
 }
+
 function saveRecords(arraylist, key) {
     localStorage.setItem(key, JSON.stringify(arraylist));
 }
-
-
-
 
 function displayList(album) {
     const listbody = document.querySelector("#collection")
@@ -156,12 +135,13 @@ function displayList(album) {
         card.append(title, author, img, year, price, deleteButton);
         listbody.appendChild(card);
     });
-
 }
+
 function deleteRecord(index) {
     recordsArray.splice(index, 1);
     saveRecords(recordsArray, RECORDS_STORAGE_KEY);
     syncCounter();
+    sumpricevalue(recordsArray, valuenumber)
     displayList(recordsArray);
 }
 
@@ -176,9 +156,18 @@ function syncCounter() {
     }
 }
 
-function sumvalue() {
-    
+function sumpricevalue(arraylist, positiondisplay) {
+    var value = 0;
+    arraylist.forEach(element => {
+        albumprice = Number(element.price);
+        value += albumprice;
+    });
+    positiondisplay.innerHTML = value;
 }
+
+syncCounter();
+displayList(recordsArray);
+sumpricevalue(recordsArray, valuenumber);
 
 
 

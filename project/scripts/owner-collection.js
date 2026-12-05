@@ -58,7 +58,9 @@ const ownerarray = [
 ]
 
 const arraycount = ownerarray.length;
+const matchings = checkmatch(ownerarray, recordsArray)
 ownernumber.innerHTML = arraycount
+matchingnumber.innerHTML = matchings
 
 function checkmatch(album1, album2){
     var matching = 0
@@ -74,16 +76,7 @@ function checkmatch(album1, album2){
     return matching;
 }
 
-const matchings = checkmatch(ownerarray, recordsArray)
-matchingnumber.innerHTML = matchings
 
-
-
-
-
-
-syncCounter();
-displayList(ownerarray);
 
 
 function loadRecords(key) {
@@ -100,14 +93,11 @@ function loadRecords(key) {
 }
 
 
-
-
-
 function displayList(album) {
     const listbody = document.querySelector("#collection")
     listbody.innerHTML = "";
 
-    album.forEach((item, index) => {
+    album.forEach((item) => {
         const card = document.createElement("div");
         const title = document.createElement("h4");
         title.textContent = item.rtitle
@@ -144,6 +134,9 @@ function syncCounter() {
         wishnumber.textContent = String(wishcount);
     }
 }
+
+syncCounter();
+displayList(ownerarray);
 
 
 

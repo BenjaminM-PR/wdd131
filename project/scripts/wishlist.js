@@ -12,17 +12,15 @@ hambutton.addEventListener('click', () => {
     header.classList.toggle('nogrid')
 }) 
 
-
 const mainForm = document.querySelector(".mainform");
-const RECORDS_STORAGE_KEY = "recordsArray";
-const STORAGE_KEY = "userCounter";
 const counterNumber = document.querySelector("#wishammount")
 const usernumber = document.querySelector("#trackammount")
+const valuenumber = document.querySelector("#wishlistvalue")
 
-
-
+const RECORDS_STORAGE_KEY = "recordsArray";
+const STORAGE_KEY = "userCounter";
 const WISHLIST_STORAGE_KEY = "wishArraySistem";
-const WISHLIST_AMMOUNT_KEY = "wishCounterSistem"
+const WISHLIST_AMMOUNT_KEY = "wishCounterSistem";
 
 
 const PLACEHOLDDER_URL = "images/broken-record.jpg";
@@ -41,62 +39,44 @@ function validateHttpURL(value) {
     }
 }
 
-
-
-
-
-function reviewCount() {
-    const rawValue = localStorage.getItem(WISHLIST_AMMOUNT_KEY);
+function reviewCount(ammountkey) {
+    const rawValue = localStorage.getItem(ammountkey);
     const parsed = Number(rawValue);
 
     if (rawValue === null || Number.isNaN(parsed)) {
-        localStorage.setItem(WISHLIST_AMMOUNT_KEY, "0");
+        localStorage.setItem(ammountkey, "0");
         return 0;
     }
     return parsed;
 }
 
-const initialCount = reviewCount();
-
-function addCounter() {
-    const currentCount = reviewCount();
+function addCounter(ammountkey) {
+    const currentCount = reviewCount(ammountkey);
     const updatedCount = currentCount +1; 
-    localStorage.setItem(WISHLIST_AMMOUNT_KEY, String(updatedCount));
+    localStorage.setItem(ammountkey, String(updatedCount));
     return updatedCount
 }
 
-
 let wishArray = loadRecords(WISHLIST_STORAGE_KEY);
-syncCounter();
-
-displayList(wishArray);
-
-
-
-
 
 if (mainForm) {
     mainForm.addEventListener("submit", (event) => {
         event.preventDefault();
         const data = new FormData(mainForm);
         const newRecord = Object.fromEntries(data.entries());
-
         newRecord.pictureurl = validateHttpURL(newRecord.pictureurl);
-
         wishArray.push(newRecord);
-        saveRecords(wishArray)
+        saveRecords(wishArray, WISHLIST_STORAGE_KEY)
         mainForm.reset();
-        addCounter();
+        addCounter(WISHLIST_AMMOUNT_KEY);
         const actualwishnumber = localStorage.getItem(WISHLIST_AMMOUNT_KEY);
-        counterNumber.innerHTML = `${actualwishnumber}`
+        counterNumber.innerHTML = actualwishnumber
         displayList(wishArray);
+        sumpricevalue(wishArray, valuenumber);
 
 
     });
 }
-
-
-
 
 function loadRecords(storage_key) {
     const rawRecords = localStorage.getItem(storage_key);
@@ -110,14 +90,9 @@ function loadRecords(storage_key) {
         return [];
     }
 }
-
-
-function saveRecords(records) {
-    localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(records));
+function saveRecords(records, key) {
+    localStorage.setItem(key, JSON.stringify(records));
 }
-
-
-
 
 function displayList(album) {
     const listbody = document.querySelector("#collection")
@@ -127,20 +102,16 @@ function displayList(album) {
         const card = document.createElement("div");
         const title = document.createElement("h4");
         title.textContent = item.rtitle;
-
         const author = document.createElement("p");
         author.innerHTML = `<span class= "label">By: </span> ${item.author}`;
-
         const img = document.createElement("img");
         img.src = item.pictureurl;
         img.alt = `${item.rtitle} cover`;
         img.loading = "lazy";
         img.width = 164;
         img.height = 164;
-
         const year = document.createElement("p");
         year.innerHTML = `<span class="label">Release Year:</span> ${item.year}`
-
         const price = document.createElement("p");
         price.innerHTML = `<span class="label">Price:</span> $${item.price}`;
 
@@ -149,11 +120,9 @@ function displayList(album) {
         deleteButton.textContent = "❌";
         deleteButton.classList.add("delete");
         deleteButton.setAttribute("aria-label", `Delete ${item.rtitle}`)
-
         deleteButton.addEventListener("click", () => {
             deleteRecord(index);
         });
-        
         card.append(title, author, img, year, price, deleteButton);
         listbody.appendChild(card);
     });
@@ -161,8 +130,9 @@ function displayList(album) {
 
 function deleteRecord(index) {
     wishArray.splice(index, 1);
-    saveRecords(wishArray);
+    saveRecords(wishArray, WISHLIST_STORAGE_KEY);
     syncCounter();
+    sumpricevalue(wishArray, valuenumber);
     displayList(wishArray);
 }
 
@@ -177,6 +147,19 @@ function syncCounter() {
 
     }
 }
+
+function sumpricevalue(arraylist, positiondisplay) {
+    var value = 0
+    arraylist.forEach(element => {
+        albumprice = Number(element.price);
+        value += albumprice;
+    });
+    positiondisplay.innerHTML = value;
+}
+
+syncCounter();
+displayList(wishArray);
+sumpricevalue(wishArray, valuenumber);
 
 
 
