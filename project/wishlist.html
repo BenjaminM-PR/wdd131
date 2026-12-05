@@ -8,7 +8,7 @@
     <meta name="description" content="planning site for the Recording Records Website and how it will be impolemented">
     <meta name="author" content="Benjamin Paiva">
     <link rel="stylesheet" href="styles/wishlist.css">
-    <script src="scripts/index.js" defer></script>
+    <script src="scripts/wishlist.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,55 +41,25 @@
             <div class="explination">
                 <h2>Wishlist!</h2>
                 <p>This is the Wishlist section, here you can add your personal wishlist and we can compare to your actual collection!</p>
-                <p>*Remember, to add a picture, it need to be on an url, i reccomend you to upload your picture to <a id="link"
-                        href="https://imgto.link/free-image-hosting">imgto.link</a> if you don't have a link yet, and then paste
-                    it on the form</p>
+                <p>*Remember, to add a picture, it need to be on an url, i reccomend you to upload your picture to <a id="link" href="https://imgto.link/free-image-hosting">imgto.link</a> if you don't have a link yet, and then paste it on the form</p>
             </div>
             <div class="form">
-                <form method="get" action="#">
+                <form method="get" action="#" class="mainform">
                     <fieldset>
-                        <label><span class="label">Record Title:</span> <input type="text" id="rtitle" name="rtitle"
-                                required></label>
-                        <label><span class="label">Picture URL:</span> <input type="text" id="pictureurl"
-                                name="pictureurl"></label>
-                        <label><span class="label">Release Year:</span> <input type="number" id="year" name="year" min="1800"
-                                required></label>
-                        <label><span class="label">Price:</span> <input type="number" id="price" name="price" min="1"
-                                required></label>
-                        <input type="submit" value="Record your Record!">
+                        <label><span class="label">Record Title:</span> <input type="text" id="rtitle" name="rtitle" required></label>
+                        <label><span class="label">Picture URL:</span> <input type="text" id="pictureurl" name="pictureurl"></label>
+                        <label><span class="label">Release Year:</span> <input type="number" id="year" name="year" min="1800" required></label>
+                        <label><span class="label">Price: $</span><input type="number" id="price" name="price" min="1" required></label>
+                        <input type="submit" id="uploadbutton" value="Record your Record!">
                     </fieldset>
                 </form>
             </div>
         </section>
         <div class="counter">
-            <p>Ammount of Records: <span id="trackammount"></span></p>
+            <p>Ammount of wished Records: <span id="wishammount"></span>. Ammount of owned Records: <span id="trackammount"></span>.</p>
         </div>
         <div class="collectionlist">
             <span id="collection"></span>
-            <div>
-                <h4>ayola</h4>
-                <img src="https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif" alt="track">
-                <p><span class="label">Release Year:</span> year</p>
-                <p><span class="label">Price:</span> Label</p>
-            </div>
-            <div>
-                <h4>ayola</h4>
-                <img src="https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif" alt="track">
-                <p><span class="label">Release Year:</span> year</p>
-                <p><span class="label">Price:</span> Label</p>
-            </div>
-            <div>
-                <h4>ayola</h4>
-                <img src="https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif" alt="track">
-                <p><span class="label">Release Year:</span> year</p>
-                <p><span class="label">Price:</span> Label</p>
-            </div>
-            <div>
-                <h4>ayola</h4>
-                <img src="https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif" alt="track">
-                <p><span class="label">Release Year:</span> year</p>
-                <p><span class="label">Price:</span> Label</p>
-            </div>
         </div>
     </main>
     <footer>

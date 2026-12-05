@@ -3,7 +3,7 @@
     --contrast-color: #352e4d;
     --background-color: #151515;
     --text-color: #22D3EE;
-    --label: #0011ff;    
+    --label: #0011ff;
 }
 
 body {
@@ -32,8 +32,6 @@ header {
     font-weight: 400;
     font-style: normal;
 }
-
-
 
 header img {
     width: 100%;
@@ -82,7 +80,6 @@ header h1 {
     content: "❌";
 }
 
-
 .navigation a {
     display: block;
     text-decoration: none;
@@ -101,9 +98,12 @@ header h1 {
 
 }
 
+
+
 div.explination {
     border: 20px solid var(--contrast-color);
     border-radius: 6px;
+    background-color: var(--background-color);
     width: 75%;
     margin: 1rem auto;
 }
@@ -111,12 +111,13 @@ div.explination {
 .explination p,
 .explination h2 {
     padding: 0 25px;
-    
+
 }
 
 #link {
     color: var(--primary-color);
 }
+
 #link:hover {
     color: #33e407;
 }
@@ -138,6 +139,7 @@ div.explination {
     font-size: 1.1rem;
     color: var(--background-color);
 }
+
 .form input {
     padding: .5rem;
 }
@@ -157,13 +159,13 @@ div.explination {
 }
 
 
- 
-.collectionlist {
+#collection {
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 25px 25px;
     place-items: center;
-    margin: 5px;    
+    margin: 5px;
 }
 
 .collectionlist div {
@@ -176,18 +178,25 @@ div.explination {
     justify-items: center;
 }
 
-.collectionlist h4, .collectionlist p {
-    width: fit-content;
-
-}
 .collectionlist img {
     display: block;
     margin: 0 auto;
 }
 
+.delete {
 
+    padding: 0.5rem 0.75rem;
+    margin: 1rem;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border: 5px solid var(--contrast-color);
+    border-radius: 6px;
+    font-size: 2rem;
+    min-width: 7%;
 
-.label{
+}
+
+.label {
     color: var(--label);
 }
 
@@ -274,7 +283,7 @@ footer {
         text-decoration: none;
         padding: 20px 65px;
         text-align: center;
-        color: var(--text-color);
+
 
     }
 
@@ -284,7 +293,6 @@ footer {
     }
 
     .navigation li {
-
         border: 10px solid var(--contrast-color);
         background-color: var(--background-color);
         text-align: center;
@@ -302,12 +310,12 @@ footer {
         padding: 0;
         right: 100px;
         top: 3rem;
-        grid-template-columns: 3/4;
     }
 
     div.explination {
         width: 50%;
     }
+
     div.form {
         width: 50%;
     }
@@ -321,6 +329,10 @@ footer {
         border: 10px solid var(--text-color);
         color: var(--primary-color);
     }
+}
+
+.delete:hover {
+    border: 5px solid var(--text-color);
 }
 
 @media only screen and (max-width: 1270px) {

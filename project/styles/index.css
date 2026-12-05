@@ -172,7 +172,18 @@ div.explination {
     margin: 0 auto;
 }
 
+.delete {
 
+    padding: 0.5rem 0.75rem;
+    margin: 1rem;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border: 5px solid var(--contrast-color);
+    border-radius: 6px;
+    font-size: 2rem;
+    min-width: 7%;
+
+}
 
 .label{
     color: var(--label);
@@ -304,6 +315,9 @@ footer {
     color: var(--primary-color);
     }
 }
+    .delete:hover {
+        border: 5px solid var(--text-color);
+    }
 
 @media only screen and (max-width: 1270px) {
     .navigation a {
