@@ -133,6 +133,8 @@ largeLink.addEventListener("click", () => {
 
 
 
+
+
 function rendertemple(listtemple) {
 
     const listbody = document.querySelector("#temple-list");

@@ -21,8 +21,9 @@
 </head>
 
 <body>
-    <header>
-        <img src="images/logo.webp" alt="Recording Records logo">
+    <header id="header">
+        <a id="displaymenu" href="#" aria-label="mobile menu toggle"></a>
+        <img id="mainpicture" src="images/logo.webp" alt="Recording Records logo">
         <div class="title">
             <h3>Home</h3>
             <h1>Recording Records</h1>
@@ -40,31 +41,27 @@
             <div class="explination">
                 <h2>Welcome!</h2>
                 <p>Welcome to the Recording Records Website, on this site you can record your collection with some details to make a list. Just check the form to see the data below!</p>
-                <p>*Remember, to add a picture, it need to be on an url, i reccomend you to upload your picture to <a href="https://imgto.link/free-image-hosting">imgto.link</a> if you don't have a link and then paste the link here</p>
+                <p>*Remember, to add a picture, it need to be on an url, i reccomend you to upload your picture to <a id="link" href="https://imgto.link/free-image-hosting">imgto.link</a> if you don't have a link yet, and then paste it on the form. If you don't upload a link, a placeholder will display.</p>
             </div>
             <div class="form">
-                <form method="get" action="#">
+                <form method="get" action="#" class="mainform">
                     <fieldset>
-                        <label>Record Title: <input type="text" id="rtitle" name="rtitle"></label>
-                        <label>Picture URL: <input type="text" id="pictureurl" name="pictureurl"></label>
-                        <label>Release Year: <input type="text" id="year" name="year"></label>
-                        <label>Price: <input type="text" id="price" name="price"></label>
-                        <input type="submit" value="Record your Record!">
+                        <label><span class="label">Record Title:</span> <input type="text" id="rtitle" name="rtitle" required></label>
+                        <label><span class="label">Picture URL:</span> <input type="text" id="pictureurl" name="pictureurl"></label>
+                        <label><span class="label">Release Year:</span> <input type="number" id="year" name="year" min="1800"  required></label>
+                        <label><span class="label">Price: $</span><input type="number" id="price" name="price" min="1" placeholder="Ex: 35" required></label>
+                        <input type="submit" id="uploadbutton" value="Record your Record!">
                     </fieldset>
                 </form>
             </div>
-
-            <div class="collectionlist">
-                <span id="collection"></span>
-                <div>
-                    <h4>ayola</h4>
-                    <img src="https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif" alt="track">
-                    <p>Release Year: <span>year</span></p>
-                    <p>Prive: <span>Label</span></p>
-                </div>
-            </div>
         </section>
+        <div class="counter">
+            <p>Ammount of Records: <span id="trackammount"></span></p>
+        </div>
+        <div class="collectionlist">
+            <span id="collection"></span>
 
+        </div>
     </main>
     <footer>
         <p><span id="currentyear"></span> | Benjamin Paiva | Chile</p>
