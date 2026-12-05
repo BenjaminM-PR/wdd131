@@ -127,6 +127,9 @@ function displayList(album) {
         const title = document.createElement("h4");
         title.textContent = item.rtitle;
 
+        const author = document.createElement("p");
+        author.innerHTML = `<span class= "label">By: </span> ${item.author}`;
+
         const img = document.createElement("img");
         img.src = item.pictureurl;
         img.alt = `${item.rtitle} cover`;
@@ -150,7 +153,7 @@ function displayList(album) {
             deleteRecord(index);
         });
         
-        card.append(title, img, year, price, deleteButton);
+        card.append(title, author, img, year, price, deleteButton);
         listbody.appendChild(card);
     });
 
@@ -173,7 +176,9 @@ function syncCounter() {
     }
 }
 
-
+function sumvalue() {
+    
+}
 
 
 

@@ -29,27 +29,31 @@ let recordsArray = loadRecords(RECORDS_STORAGE_KEY);
 const ownerarray = [
     {
         rtitle: "Bad",
+        author: "Michael Jackson",
         pictureurl: "images/bad.jpg",
         year: "1987",
         price: 35,
     },
     {
         rtitle: "Beastars",
+        author: "Satoru Kosaki",
         pictureurl: "images/beastars.jpg",
         year: "2019",
         price: 65,
     },
     {
         rtitle: "Plastic Beach",
+        author: "Gorillaz",
         pictureurl: "images/plastic-beach.webp",
         year: "2010",
         price: 35,
     },
     {
         rtitle: "Tron: Legacy",
+        author: "Daft Punk",
         pictureurl: "images/tron.jpg",
         year: "1987",
-        price: 35,
+        price: 40,
     }
 ]
 
@@ -62,7 +66,7 @@ function checkmatch(album1, album2){
         album2.forEach(item => {
 
 
-            if (element.rtitle == item.rtitle) {
+            if (element.rtitle.toLowerCase() == item.rtitle.toLowerCase()) {
                 matching += 1
             }
         });
@@ -106,7 +110,10 @@ function displayList(album) {
     album.forEach((item, index) => {
         const card = document.createElement("div");
         const title = document.createElement("h4");
-        title.textContent = item.rtitle;
+        title.textContent = item.rtitle
+
+        const author = document.createElement("p");
+        author.innerHTML = `<span class= "label">By: </span> ${item.author}`;
 
         const img = document.createElement("img");
         img.src = item.pictureurl;
@@ -122,7 +129,7 @@ function displayList(album) {
         price.innerHTML = `<span class="label">Price:</span> $${item.price}`;
 
         
-        card.append(title, img, year, price);
+        card.append(title, author, img, year, price);
         listbody.appendChild(card);
     });
 
