@@ -12,43 +12,74 @@ hambutton.addEventListener('click', () => {
     header.classList.toggle('nogrid')
 }) 
 
-let chaptersArray = [
-    {
-        rtitle: "elpapu",
-        pictureurl: "https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif",
-        year: "1920",
-        price: "30"
-    },
-    {
-        rtitle: "elpapu2",
-        pictureurl: "https://user65201.na.imgto.link/public/20261202/cc92a3993c16458c5de479b7-carsusto.avif",
-        year: "2001",
-        price: "35"
-    }
-]
-
 
 const mainForm = document.querySelector(".mainform")
-let recordsArray = getRecordList() || []
+let recordsArray = []
+
+const PLACEHOLDDER_URL = "images/broken-record.jpg";
+function validateHttpURL(value) {
+    const trimmed = (value || "").trim();
+    if (!trimmed) return PLACEHOLDDER_URL;
+    
+    try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "https:" || parsed.protocol === "https:") {
+            return parsed.href;
+        }
+        return PLACEHOLDDER_URL;
+    } catch {
+        return PLACEHOLDDER_URL;
+    }
+}
 
 
+
+
+
+const STORAGE_KEY = "userCounter";
+function reviewCount() {
+    const rawValue = localStorage.getItem(STORAGE_KEY);
+    const parsed = Number(rawValue);
+
+    if (rawValue === null || Number.isNaN(parsed)) {
+        localStorage.setItem(STORAGE_KEY, "0");
+        return 0;
+    }
+
+    return parsed;
+}
+
+function addCounter() {
+    const currentCount = reviewCount();
+    const updatedCount = currentCount +1; 
+    localStorage.setItem(STORAGE_KEY, String(updatedCount));
+    return updatedCount
+}
+
+
+const counterNumber = document.querySelector("#trackammount")
 if (mainForm) {
     mainForm.addEventListener("submit", (event) => {
         event.preventDefault();
         const data = new FormData(mainForm);
         const newRecord = Object.fromEntries(data.entries());
 
-        newRecord.pictureurl = newRecord.pictureurl.trim() || "images/broken-record.jpg";
+        newRecord.pictureurl = validateHttpURL(newRecord.pictureurl);
+        
+        
+
         recordsArray.push(newRecord);
-        displayList(recordsArray)
+        addCounter();
+        const actualnumber = localStorage.getItem(STORAGE_KEY);
+        counterNumber.innerHTML = `${actualnumber}`
+        displayList(recordsArray);
 
 
     });
 }
 
-function getRecordList (list) {
-    
-}
+
+
 
 function displayList(album) {
     const listbody = document.querySelector("#collection")
@@ -64,7 +95,7 @@ function displayList(album) {
     }
     listbody.innerHTML = elements;
 }
-displayList(chaptersArray)
+
 
 
 
