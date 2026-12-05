@@ -67,7 +67,7 @@ function addCounter() {
 
 
 
-let recordsArray = loadRecords();
+let recordsArray = loadRecords(RECORDS_STORAGE_KEY);
 syncCounter();
 if (counterNumber) {
     counterNumber.textContent = String(initialCount)
@@ -85,7 +85,7 @@ if (mainForm) {
         newRecord.pictureurl = validateHttpURL(newRecord.pictureurl);
 
         recordsArray.push(newRecord);
-        saveRecords(recordsArray)
+        saveRecords(recordsArray, RECORDS_STORAGE_KEY)
         mainForm.reset();
         addCounter();
         const actualnumber = localStorage.getItem(STORAGE_KEY);
@@ -99,8 +99,8 @@ if (mainForm) {
 
 
 
-function loadRecords() {
-    const rawRecords = localStorage.getItem(RECORDS_STORAGE_KEY);
+function loadRecords(key) {
+    const rawRecords = localStorage.getItem(key);
     if (!rawRecords) {
         return[];
     }
@@ -111,8 +111,8 @@ function loadRecords() {
         return [];
     }
 }
-function saveRecords(records) {
-    localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(records));
+function saveRecords(arraylist, key) {
+    localStorage.setItem(key, JSON.stringify(arraylist));
 }
 
 
@@ -157,7 +157,7 @@ function displayList(album) {
 }
 function deleteRecord(index) {
     recordsArray.splice(index, 1);
-    saveRecords(recordsArray);
+    saveRecords(recordsArray, RECORDS_STORAGE_KEY);
     syncCounter();
     displayList(recordsArray);
 }

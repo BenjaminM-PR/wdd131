@@ -33,8 +33,6 @@ header {
     font-style: normal;
 }
 
-
-
 header img {
     width: 100%;
     height: auto;
@@ -82,9 +80,6 @@ header h1 {
     content: "❌";
 }
 
-
-
-
 .navigation a {
     display: block;
     text-decoration: none;
@@ -121,6 +116,15 @@ div.explination {
 .counter {
     border: 10px solid var(--contrast-color);
     text-align: center;
+}
+
+#collection {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px 25px;
+    place-items: center;
+    margin: 5px;
 }
 
 .collectionlist {
